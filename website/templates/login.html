@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ransomware Mitigation</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff; /* Changed to white background */
+            color: #333; /* Default text color */
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-image: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            padding: 10px 40px; /* Adjusted right padding for spacing */
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            box-sizing: border-box;
+        }
+         
+        .navbar .nav-left {
+            display: flex;
+            align-items: center;
+        }
+        .navbar .nav-left a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            margin-left: 25px;
+        }
+        .navbar .nav-left a:first-child {
+            margin-left: 0;
+        }
+        .navbar .nav-left a:hover {
+            color: #e0e0e0;
+        }
+        .navbar .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 10px 40px;
+            border-radius: 20px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+          
+        }
+        .navbar .nav-right {
+    display: flex; /* Make it a flex container */
+    align-items: center;
+    margin-left: auto; /* This is the key to pushing it to the right */
+    padding-right: 0px; /* Ensure no extra padding pushing it right */
+    gap: 15px; /* Add spacing between Login and Register buttons */
+}
+        .navbar .nav-right a:first-child {
+            background-color: #ff7e5f;
+        }
+        .navbar .nav-right a:last-child {
+            background-color: #feb47b;
+        }
+        .navbar .nav-right a:first-child:hover {
+            background-color: #e66a4f;
+            transform: translateY(-2px);
+        }
+        .navbar .nav-right a:last-child:hover {
+            background-color: #e59f6f;
+            transform: translateY(-2px);
+        }
+        /* No .navbar .logo styles needed */
+
+        .login-box {
+            background-color: rgba(0, 0, 0, 0.7); /* Retain translucent dark box */
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 400px;
+            margin: 150px auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.15); /* Adjusted shadow for white background */
+            text-align: center;
+            color: white; /* Text color inside login box */
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: calc(100% - 24px); /* Account for padding */
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+            box-sizing: border-box; /* Include padding in width */
+            color: #333; /* Input text color */
+        }
+
+        /* --- Modified Button Styles for Clarity & Visibility --- */
+        button {
+            width: 100%;
+            padding: 15px 0; /* Increased padding for a larger button */
+            background-image: linear-gradient(to right, #4CAF50 0%, #28a745 100%); /* Green gradient for visibility */
+            border: none;
+            border-radius: 8px; /* Slightly larger border-radius */
+            color: white;
+            font-weight: bold;
+            font-size: 18px; /* Larger font size */
+            cursor: pointer;
+            margin-top: 25px; /* More space above the button */
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Added shadow for depth */
+        }
+
+        button:hover {
+            background-image: linear-gradient(to right, #28a745 0%, #1e7e34 100%); /* Darker green on hover */
+            transform: translateY(-3px); /* More pronounced lift effect */
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); /* Enhanced shadow on hover */
+        }
+        /* --- End Modified Button Styles --- */
+
+        .message {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #ffcc00; /* Yellow for messages */
+        }
+
+        .link {
+            display: block;
+            margin-top: 20px;
+            color: #00BFFF; /* Light blue for links */
+            text-decoration: none;
+            font-weight: bold;
+            transition: text-decoration 0.3s ease;
+        }
+        .link:hover {
+            text-decoration: underline;
+        }
+    </style>
+    
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="nav-left">
+            <a href="/" class="logo">Ransomware Mitigation</a>
+            <a href="/">Home</a>
+            <a href="/details">Details</a>
+            <a href="/preventions">Preventions</a>
+            <a href="/newspaper">News</a>
+        </div>
+        <div class="nav-right">
+            {% if session.user %}
+                <a href="/profile">Profile</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="login-box">
+        <h2>Login to Scan Files</h2>
+        <form action="/login" method="post">
+            <input type="email" name="email" placeholder="Enter Gmail" pattern="[a-zA-Z0-9._%+-]+@gmail\.com" required><br>
+            <input type="password" name="password" placeholder="Enter your password" pattern="^[A-Z][A-Za-z0-9@]*[0-9]+.*[@]+.*" title="Password must start with a capital letter, contain at least one number and one '@' symbol."required><br>
+            <button type="submit">Login</button>
+        </form>
+        {% if message %}
+            <p class="message">{{ message }}</p>
+        {% endif %}
+        <a href="/register" class="link">Don't have an account? Register here</a>
+    </div>
+
+</body>
+</html>

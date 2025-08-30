@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ransomware News</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff; /* Changed to white background */
+            color: #333; /* Default text color */
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-image: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            padding: 10px 30px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+          
+        .navbar .nav-left {
+            display: flex;
+            align-items: center;
+        }
+        .navbar .nav-left a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            margin-left: 25px;
+        }
+        .navbar .nav-left a:first-child {
+            margin-left: 0;
+        }
+        .navbar .nav-left a:hover {
+            color: #e0e0e0;
+        }
+        .navbar .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 10px 40px;
+            border-radius: 20px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            
+        }
+        .navbar .nav-right {
+    display: flex; /* Make it a flex container */
+    align-items: center;
+    margin-left: auto; /* This is the key to pushing it to the right */
+    padding-right: 0px; /* Ensure no extra padding pushing it right */
+    gap: 15px; /* Add spacing between Login and Register buttons */
+}
+        .navbar .nav-right a:first-child {
+            background-color: #ff7e5f;
+        }
+        .navbar .nav-right a:last-child {
+            background-color: #feb47b;
+        }
+        .navbar .nav-right a:first-child:hover {
+            background-color: #e66a4f;
+            transform: translateY(-2px);
+        }
+        .navbar .nav-right a:last-child:hover {
+            background-color: #e59f6f;
+            transform: translateY(-2px);
+        }
+        .navbar .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        .navbar .logo img {
+            height: 30px;
+            margin-right: 10px;
+        }
+
+        .content {
+            padding: 120px 40px 40px;
+            max-width: 1200px; /* Increased max-width for better card display */
+            margin: auto;
+            min-height: calc(100vh - 160px);
+            color: #333; /* Default text color for page content */
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 40px;
+            color: #feb47b;
+            text-align: center;
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .card {
+            background-color: white; /* White card background */
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            padding: 30px;
+            width: calc(48% - 30px); /* Two cards per row */
+            box-sizing: border-box;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-width: 300px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            font-size: 2em;
+            margin-bottom: 8px;
+            color: #2575fc;
+        }
+
+        .card small {
+            color: #666;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 1.1em;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .card strong {
+            color: #ff7e5f;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .card {
+                width: calc(100% - 30px); /* Single card per row on smaller screens */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 100px 20px 20px;
+            }
+            h1 {
+                font-size: 2.5em;
+            }
+            .card h2 {
+                font-size: 1.8em;
+            }
+        }
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+    
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-left">
+            <a href="/" class="logo">Ransomware Mitigation</a>
+            <a href="/">Home</a>
+            <a href="/details">Details</a>
+            <a href="/preventions">Preventions</a>
+            <a href="/newspaper">News</a>
+        </div>
+        <div class="nav-right">
+            {% if session.user %}
+                <a href="/profile">Profile</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="content">
+        <h1>📰 Ransomware in the News</h1>
+
+        <div class="card-container">
+            <div class="card">
+                <h2>Ransomware Attack Shuts Down Major Hospital Chain</h2>
+                <small>🗓️ September 2021 | Source: CNN Health</small>
+                <p>
+                    A ransomware attack crippled the IT systems of a major U.S. hospital chain, halting patient care operations. The attackers used infected email attachments to spread ransomware, encrypting sensitive records. Emergency services were diverted, and recovery spanned several weeks.
+                </p>
+                <p><strong>Key Point:</strong> Highlights the critical role of email and file-based protection in healthcare IT systems.</p>
+            </div>
+
+            <div class="card">
+                <h2>Colonial Pipeline Hit by Ransomware via Compromised File</h2>
+                <small>🗓️ May 2021 | Source: The Washington Post</small>
+                <p>
+                    The Colonial Pipeline cyberattack was traced to a compromised password file that gave attackers access to the internal network. The attack led to a complete shutdown of the fuel pipeline and widespread gasoline shortages across the eastern U.S.
+                </p>
+                <p><strong>Key Point:</strong> A single compromised file can lead to national-scale consequences. File integrity is vital.</p>
+            </div>
+
+            <div class="card">
+                <h2>Fake Resume Files Used to Spread Ransomware</h2>
+                <small>🗓️ February 2022 | Source: TechCrunch</small>
+                <p>
+                    Cybercriminals disguised ransomware payloads inside fake resume documents. Once HR employees opened them, the files executed malicious code that encrypted company data. Multiple firms suffered data loss due to trusting innocent-looking resumes.
+                </p>
+                <p><strong>Key Point:</strong> Highlights the need for sandboxing and scanning resume attachments before opening.</p>
+            </div>
+
+            <div class="card">
+                <h2>AIIMS Delhi Targeted in Ransomware Attack via PDF</h2>
+                <small>🗓️ November 2022 | Source: The Hindu</small>
+                <p>
+                    One of India's top medical institutes, AIIMS Delhi, was hit by a ransomware attack carried out through a phishing email containing a malicious PDF. The attack disabled systems, encrypted patient data, and demanded a cryptocurrency ransom.
+                </p>
+                <p><strong>Key Point:</strong> Shows how even simple-looking files like PDFs can carry high-risk ransomware payloads.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

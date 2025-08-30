@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Scan File - Ransomware Detection</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100%;
+            background-color: #ffffff; /* Changed to white background */
+            color: #333; /* Default text color */
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-image: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            padding: 10px 30px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(77, 76, 76, 0.2);
+        }
+          
+        .navbar .nav-left {
+            display: flex;
+            align-items: center;
+        }
+        .navbar .nav-left a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            margin-left: 25px;
+        }
+        .navbar .nav-left a:first-child {
+            margin-left: 0;
+        }
+        .navbar .nav-left a:hover {
+            color: #e0e0e0;
+        }
+        .navbar .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 10px 40px;
+            border-radius: 20px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+           
+        }
+        .navbar .nav-right {
+    display: flex; /* Make it a flex container */
+    align-items: center;
+    margin-left: auto; /* This is the key to pushing it to the right */
+    padding-right: 0px; /* Ensure no extra padding pushing it right */
+    gap: 15px; /* Add spacing between Login and Register buttons */
+}
+        .navbar .nav-right a:first-child {
+            background-color: #ff7e5f;
+        }
+        .navbar .nav-right a:last-child {
+            background-color: #feb47b;
+        }
+        .navbar .nav-right a:first-child:hover {
+            background-color: #e66a4f;
+            transform: translateY(-2px);
+        }
+        .navbar .nav-right a:last-child:hover {
+            background-color: #e59f6f;
+            transform: translateY(-2px);
+        }
+        .navbar .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        .navbar .logo img {
+            height: 30px;
+            margin-right: 10px;
+        }
+
+        .content {
+            max-width: 600px;
+            margin: 150px auto;
+            background-color: rgba(0, 0, 0, 0.75); /* Retain translucent dark box */
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.15); /* Adjusted shadow for white background */
+            color: white; /* Text color inside content box */
+        }
+
+        h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: #4CAF50; /* Green for scan heading */
+        }
+
+        input[type="file"] {
+            margin-top: 20px;
+            padding: 10px;
+            width: 100%;
+            border-radius: 6px;
+            display: none; /* Hidden as replaced by custom button */
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 24px;
+            background-color: #28a745;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+        .custom-file-upload {
+            display: inline-block;
+            padding: 12px 24px;
+            cursor: pointer;
+            background-color: #333;
+            border: 2px dashed #ccc;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 20px;
+        }
+
+        .custom-file-upload:hover {
+            background-color: #444;
+            transform: translateY(-2px);
+        }
+
+        .result-success {
+            color: #00ff99;
+            font-size: 20px;
+            margin-top: 20px;
+        }
+        .result-danger {
+            color: #ff4d4d;
+            font-size: 20px;
+            margin-top: 20px;
+        }
+        .file-name-display {
+            display: block;
+            margin-top: 10px;
+            font-size: 16px;
+            color: #ddd;
+            word-wrap: break-word;
+        }
+    </style>
+    
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="nav-left">
+            <a href="/" class="logo">Ransomware Mitigation</a>
+            <a href="/">Home</a>
+            <a href="/details">Details</a>
+            <a href="/preventions">Preventions</a>
+            <a href="/newspaper">News</a>
+        </div>
+        <div class="nav-right">
+            {% if session.user %}
+                <a href="/profile">Profile</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="content">
+        <h2>🔍 Scan File for Ransomware</h2>
+        <form action="/scan" method="post" enctype="multipart/form-data">
+           <label class="custom-file-upload">
+                <input type="file" name="file" id="fileInput" required onchange="updateFileName()" />
+                📁 Choose File
+            </label><br>
+            <span id="fileName" class="file-name-display">No file selected</span><br>
+
+            <button type="submit">Scan Now</button>
+        </form>
+        {% if result %}
+            <p class="{% if 'safe' in result %}result-success{% else %}result-danger{% endif %}">
+                {{ result }}
+            </p>
+        {% endif %}
+    </div>
+    <script>
+    function updateFileName() {
+        const input = document.getElementById('fileInput');
+        const fileName = document.getElementById('fileName');
+        fileName.textContent = input.files.length > 0 ? input.files[0].name : "No file selected";
+    }
+    </script>
+
+</body>
+</html>

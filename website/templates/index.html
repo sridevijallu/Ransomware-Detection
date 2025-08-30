@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ransomware Mitigation</title> <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff; /* Changed to white background */
+            color: #333; /* Default text color for the body */
+            line-height: 1.6;
+        }
+
+        /* Navbar styles */
+        .navbar {
+            display: flex;
+            justify-content: space-between; /* Keep space-between for navbar content */
+            align-items: center;
+            background-image: linear-gradient(to right, #6a11cb 0%, #2575fc 100%); /* Maintain navbar gradient */
+            padding: 10px 40px; /* Adjusted right padding for overall navbar */
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2); /* Adjusted shadow for white background */
+            box-sizing: border-box; /* Ensures padding is included in width */
+        }
+
+        .navbar .nav-left {
+            display: flex;
+            align-items: center;
+        }
+        .navbar .nav-left a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            margin-left: 25px;
+        }
+        .navbar .nav-left a:first-child {
+            margin-left: 0;
+        }
+        .navbar .nav-left a:hover {
+            color: #e0e0e0;
+        }
+        .navbar .logo { /* Unified .logo style */
+            font-size: 24px; /* Default size, can adjust */
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        /* No .navbar .logo img needed as per previous instruction */
+
+
+        .navbar .nav-right {
+            display: flex; /* Make it a flex container */
+            align-items: center;
+            /* margin-left: auto; is set implicitly by justify-content: space-between on parent */
+            gap: 15px; /* Add spacing between Login and Register buttons */
+            /* Removed padding-right: 0px; as it's not strictly necessary with parent padding */
+        }
+        .navbar .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 8px 20px; /* Reverted padding for button appearance */
+            border-radius: 20px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-left: 0; /* Remove individual margin if gap is used on parent */
+        }
+        .navbar .nav-right a:first-child {
+            background-color: #ff7e5f;
+        }
+        .navbar .nav-right a:last-child {
+            background-color: #feb47b;
+        }
+        .navbar .nav-right a:first-child:hover {
+            background-color: #e66a4f;
+            transform: translateY(-2px);
+        }
+        .navbar .nav-right a:last-child:hover {
+            background-color: #e59f6f;
+            transform: translateY(-2px);
+        }
+
+
+        /* Hero Section */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: center; /* Centers content when there's extra space */
+            flex-wrap: wrap; /* Allows content to wrap on smaller screens */
+            padding: 80px 20px 50px; /* Adjusted padding for top spacing */
+            margin-top: 70px; /* Space from fixed navbar */
+            max-width: 1200px; /* Limits the overall width of the hero content */
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center; /* Center content horizontally */
+        }
+
+        .hero-content {
+            flex: 1; /* Allows text content to grow */
+            min-width: 300px;
+            padding: 20px;
+            text-align: left;
+        }
+        .hero-content h1 {
+
+        font-size: 3.5em;
+        color: #2575fc;
+        margin-bottom: 0.5em;
+        line-height: 1.2;
+        }
+        .hero-content p {
+        font-size: 1.2em;
+        color: #555;
+        margin-bottom: 2em;
+        }
+        .hero-image {
+            flex: 1.5; /* Makes the image section take 1.5 times more space than hero-content */
+            min-width: 500px; /* Increased min-width to ensure image is larger on larger screens */
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Styles for the new image card */
+        .hero-image .image-card {
+            background-color: white; /* White background for the card */
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1); /* Soft shadow */
+            padding: 20px; /* Padding inside the card */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero-image .image-card:hover {
+            transform: translateY(-10px); /* Lift effect on hover */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); /* Enhanced shadow on hover */
+        }
+
+        .hero-image img {
+            max-width: 100%; /* Image takes full width of its parent card */
+            height: auto; /* Maintains aspect ratio */
+            border-radius: 8px; /* Slightly smaller border-radius for the image inside the card */
+            display: block; /* Ensures image takes full width inside card and removes extra space below */
+            margin: 0 auto; /* Center the image within its container */
+            box-shadow: none; /* Remove existing img shadow since card has one */
+        }
+
+        .get-started-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-image: linear-gradient(to right, #feb47b 0%, #ff7e5f 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .get-started-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Cards Section */
+        .cards-section {
+            padding: 50px 20px;
+            background-color: #f8f8f8; /* Light grey background for cards section */
+            text-align: center;
+        }
+
+        .cards-section h2 {
+            font-size: 2.5em;
+            color: #6a11cb;
+            margin-bottom: 60px;
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px; /* Spacing between cards */
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1); /* Soft shadow */
+            padding: 30px;
+            width: calc(33% - 40px); /* Three cards per row with gap */
+            box-sizing: border-box;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-width: 280px; /* Minimum width for cards on smaller screens */
+        }
+
+        .card:hover {
+            transform: translateY(-10px); /* Lift effect on hover */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); /* Enhanced shadow on hover */
+        }
+
+        .card h3 {
+            color: #2575fc;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .card {
+                width: calc(50% - 30px); /* Two cards per row */
+            }
+            .hero-text h1 { /* This rule seems to be for a non-existent class, kept for consistency */
+                font-size: 3em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                flex-direction: column-reverse; /* Image above text on small screens */
+                text-align: center;
+            }
+            .hero-content {
+                padding-right: 0;
+                text-align: center;
+            }
+            .navbar {
+                padding: 10px 15px;
+            }
+            .navbar .nav-left a, .navbar .nav-right a {
+                margin-left: 10px;
+                margin-right: 10px;
+                font-size: 14px;
+                padding: 6px 12px;
+            }
+            .navbar .logo { /* Reset logo font size for small screens if needed */
+                font-size: 20px;
+            }
+            .hero-image { /* Make image take full width when stacked */
+                flex: none; /* Disable flex growth */
+                min-width: unset; /* Remove min-width restriction */
+                width: 100%; /* Take full available width */
+            }
+        }
+
+        @media (max-width: 576px) {
+            .card {
+                width: 100%; /* Single column layout */
+            }
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+            .hero-content p {
+                font-size: 1em;
+            }
+            .get-started-button {
+                padding: 12px 25px;
+                font-size: 18px;
+            }
+            .cards-section h2 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-left">
+            <a href="/" class="logo">Ransomware Mitigation</a> <a href="/">Home</a>
+            <a href="/details">Details</a>
+            <a href="/preventions">Preventions</a>
+            <a href="/newspaper">News</a>
+        </div>
+        <div class="nav-right">
+            {% if session.user %}
+                <a href="/profile">Profile</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>Advanced Ransomware Detection & Protection</h1>
+            <p>Ransomware Mitigation uses cutting-edge technology to detect and prevent ransomware attacks, safeguarding your valuable data from malicious threats.</p>
+            <a href="/scan" class="get-started-button">Get Started</a>
+        </div>
+        <div class="hero-image">
+            <div class="image-card"> <img src="{{ url_for('static', filename='ranimage_new.jpg') }}" alt="Cybersecurity Image">
+            </div>
+        </div>
+    </div>
+
+    <div class="cards-section">
+        <h2>Why Choose Ransomware Mitigation?</h2>
+        <div class="card-container">
+            <div class="card">
+                <h3>Real-time Protection</h3>
+                <p>Our system continuously monitors your files and system activity, providing instant alerts and blocking threats as they emerge. Stay one step ahead of ransomware attacks.</p>
+            </div>
+            <div class="card">
+                <h3>Advanced AI Detection</h3>
+                <p>Leveraging state-of-the-art machine learning algorithms, Ransomware Mitigation identifies known and emerging ransomware patterns with high accuracy, minimizing false positives.</p>
+            </div>
+            <div class="card">
+                <h3>User-Friendly Interface</h3>
+                <p>Designed for simplicity, our intuitive dashboard makes it easy to scan files, view reports, and manage your security settings without needing technical expertise.</p>
+            </div>
+            <div class="card">
+                <h3>Comprehensive Scans</h3>
+                <p>From individual file uploads to deep system scans, we ensure every corner of your digital environment is checked for potential ransomware vulnerabilities and threats.</p>
+            </div>
+            <div class="card">
+                <h3>Data Privacy Focused</h3>
+                <p>Your data security is our top priority. All scans are performed with strict privacy protocols, ensuring your sensitive information remains confidential and secure.</p>
+            </div>
+            <div class="card">
+                <h3>Expert Support</h3>
+                <p>Our dedicated support team is available 24/7 to assist you with any questions or issues, providing peace of mind and reliable assistance when you need it most.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

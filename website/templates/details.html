@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ransomware Mitigation- details</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff; /* Changed to white background */
+            color: #333; /* Default text color */
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            background-image: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            padding: 10px 30px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+         
+        .navbar .nav-left {
+            display: flex;
+            align-items: center;
+        }
+        .navbar .nav-left a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            margin-left: 25px;
+        }
+        .navbar .nav-left a:first-child {
+            margin-left: 0;
+        }
+        .navbar .nav-left a:hover {
+            color: #e0e0e0;
+        }
+        .navbar .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 10px 40px;
+            border-radius: 20px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-left: 0px;
+        }
+        .navbar .nav-right {
+    display: flex; /* Make it a flex container */
+    align-items: center;
+    margin-left: auto; /* This is the key to pushing it to the right */
+    padding-right: 0px; /* Ensure no extra padding pushing it right */
+    gap: 15px; /* Add spacing between Login and Register buttons */
+}
+        .navbar .nav-right a:first-child {
+            background-color: #ff7e5f;
+        }
+        .navbar .nav-right a:last-child {
+            background-color: #feb47b;
+        }
+        .navbar .nav-right a:first-child:hover {
+            background-color: #e66a4f;
+            transform: translateY(-2px);
+        }
+        .navbar .nav-right a:last-child:hover {
+            background-color: #e59f6f;
+            transform: translateY(-2px);
+        }
+        .navbar .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        .navbar .logo img {
+            height: 30px;
+            margin-right: 10px;
+        }
+
+        .content {
+            padding: 120px 40px 40px;
+            max-width: 1200px; /* Increased max-width for better card display */
+            margin: auto;
+            min-height: calc(100vh - 160px);
+            color: #333; /* Default text color for page content */
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 40px;
+            color: #2575fc;
+            text-align: center;
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .card {
+            background-color: white; /* White card background */
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            padding: 30px;
+            width: calc(33% - 40px);
+            box-sizing: border-box;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-width: 280px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #6a11cb;
+        }
+
+        .card h3 {
+            font-size: 1.5em;
+            margin-top: 20px;
+            color: #feb47b;
+        }
+
+        .card p, .card ul {
+            font-size: 1.1em;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .card ul {
+            margin-left: 20px;
+            list-style-type: disc;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .card {
+                width: calc(50% - 30px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 100px 20px 20px;
+            }
+            .card {
+                width: 100%;
+            }
+            h1 {
+                font-size: 2.5em;
+            }
+        }
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+    
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-left">
+            <a href="/" class="logo">Ransomware Mitigation</a>
+            <a href="/">Home</a>
+            <a href="/details">Details</a>
+            <a href="/preventions">Preventions</a>
+            <a href="/newspaper">News</a>
+        </div>
+        <div class="nav-right">
+            {% if session.user %}
+                <a href="/profile">Profile</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="content">
+        <h1>Ransomware Detection for Files</h1>
+
+        <div class="card-container">
+            <div class="card">
+                <h2>What is Ransomware?</h2>
+                <p><strong>Ransomware</strong> is a type of malicious software that encrypts or locks users' data and demands a ransom to restore access. It can spread through email attachments, malicious downloads, or infected software. Detecting ransomware early is crucial to prevent data loss and financial damage.</p>
+            </div>
+
+            <div class="card">
+                <h2>Purpose of Detection</h2>
+                <p>The main goal of ransomware detection is to identify malicious files before they can harm the system. This helps to:</p>
+                <ul>
+                    <li>Prevent encryption of sensitive data</li>
+                    <li>Block unauthorized access</li>
+                    <li>Alert users about potential threats</li>
+                    <li>Maintain data integrity and system security</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Detection Methods: Static Analysis</h2>
+                <p>Scans the file without executing it. Compares its digital fingerprint (hash) with a list of known ransomware hashes.</p>
+            </div>
+
+            <div class="card">
+                <h2>Detection Methods: Dynamic Analysis</h2>
+                <p>Runs the file in a safe environment (sandbox) and observes behavior like file encryption, registry changes, or system access.</p>
+            </div>
+
+            <div class="card">
+                <h2>Advanced Detection Techniques</h2>
+                <ul>
+                    <li><strong>Signature-based Detection:</strong> Matches known ransomware signatures.</li>
+                    <li><strong>Heuristic Analysis:</strong> Detects suspicious file structures or behaviors.</li>
+                    <li><strong>Behavioral Analysis:</strong> Observes system-level behavior in real-time.</li>
+                    <li><strong>Machine Learning:</strong> Uses AI to classify and predict ransomware activity.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Benefits & Limitations</h2>
+                <h3>✅ Benefits of File-Based Detection</h3>
+                <ul>
+                    <li>Fast and efficient</li>
+                    <li>Does not run the file (safe)</li>
+                    <li>Perfect for uploaded files in web apps</li>
+                </ul>
+                <h3>⚠ Limitations</h3>
+                <ul>
+                    <li>Only detects known ransomware types</li>
+                    <li>Not effective against new or mutated threats</li>
+                    <li>Cannot analyze runtime file behavior</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Conclusion</h2>
+                <p>Ransomware detection is vital for protecting data and systems. While basic hash-based scanning is a good start, combining it with AI, sandboxing, and real-time monitoring ensures stronger security against ransomware attacks.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

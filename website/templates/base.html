@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ransomware Mitigation</title>
+    <style>
+        body, html {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0; padding: 0;
+            background-color: #ffffff;
+            color: #333;
+            height: 100%;
+        }
+        
+        .navbar {
+            display: flex;
+            /* Removed justify-content: space-between; */ /* IMPORTANT CHANGE */
+            align-items: center;
+            background-image: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            padding: 10px 40px; /* Keep this general padding for left side and overall bar width */
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            box-sizing: border-box;
+        }
+        
+        .navbar .nav-left {
+            display: flex;
+            align-items: center;
+            /* No changes needed here, as margin-left: auto; will push nav-right */
+        }
+        .navbar .nav-left a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            margin-left: 25px;
+        }
+        .navbar .nav-left a:first-child {
+            margin-left: 0;
+        }
+        .navbar .nav-left a:hover {
+            color: #e0e0e0;
+        }
+
+        /* --- NEW/MODIFIED RULE FOR nav-right --- */
+        .navbar .nav-right {
+            display: flex; /* Make it a flex container */
+            align-items: center;
+            margin-left: auto; /* This is the key to pushing it to the right */
+            padding-right: 0px; /* Ensure no extra padding pushing it right */
+            gap: 15px; /* Add spacing between Login and Register buttons */
+        }
+        /* --- END NEW/MODIFIED RULE --- */
+
+        .navbar .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 10px 40px;
+            border-radius: 20px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-left: 0; /* Remove individual margin-left if using gap on parent */
+        }
+        .navbar .nav-right a:first-child {
+            background-color: #ff7e5f;
+        }
+        .navbar .nav-right a:last-child {
+            background-color: #feb47b;
+        }
+        .navbar .nav-right a:first-child:hover {
+            background-color: #e66a4f;
+            transform: translateY(-2px);
+        }
+        .navbar .nav-right a:last-child:hover {
+            background-color: #e59f6f;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            padding: 40px;
+            padding-top: 90px;
+            min-height: calc(100vh - 90px - 80px);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .box {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            color: white;
+        }
+    </style>
+    
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-left">
+        <a href="/" class="logo">Ransomware Mitigation </a>
+        <a href="/">Home</a>
+        <a href="/details">Details</a>
+        <a href="/preventions">Preventions</a>
+        <a href="/newspaper">News</a>
+    </div>
+    <div class="nav-right">
+        {% if session.user %}
+            <a href="/profile">Profile</a>
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        {% endif %}
+    </div>
+</nav>
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>
